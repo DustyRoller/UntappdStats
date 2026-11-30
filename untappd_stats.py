@@ -148,7 +148,7 @@ def _get_grouped_stats(df: DataFrame) -> None:
     for month, group in month_groups:
         print(f"\t\t{calendar.month_name[month]}: {len(group)}")
 
-    day_groups = df.groupby(df.created_at.dt.dayofweek)
+    day_groups = df.groupby(df.created_at.dt.day_of_week)
 
     print("\n\tCheck-ins by day of week:")
     for day, group in day_groups:
